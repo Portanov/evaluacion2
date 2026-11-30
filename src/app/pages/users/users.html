@@ -1,0 +1,102 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="logo"><span class="brand-mark small">J</span><span>Jest Admin</span></div>
+    <nav>
+      <a routerLink="/dashboard">⌂ <span>Resumen</span></a
+      ><a class="active" routerLink="/users">♙ <span>Usuarios</span></a>
+    </nav>
+    <button class="logout" (click)="logout()">↪ <span>Cerrar sesión</span></button>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Administración</p>
+        <h1>Usuarios</h1>
+      </div>
+      <button class="primary-button compact" (click)="open()">+ Nuevo usuario</button>
+    </header>
+    <section class="table-card">
+      <div class="table-toolbar">
+        <div>
+          <h2>Directorio de usuarios</h2>
+          <p>{{ filtered.length }} usuarios registrados</p>
+        </div>
+        <input
+          id="user-search"
+          name="userSearch"
+          class="search"
+          [(ngModel)]="search"
+          (ngModelChange)="applyFilter()"
+          placeholder="Buscar usuario…"
+        />
+      </div>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Registro</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filtered">
+              <td>
+                <div class="user-cell">
+                  <span class="avatar">{{ user.name[0] }}</span
+                  ><span
+                    ><strong>{{ user.name }} {{ user.lastname }}</strong
+                    ><small>ID: {{ user.id }}</small></span
+                  >
+                </div>
+              </td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.created_at ? (user.created_at | date: 'dd/MM/yyyy') : '—' }}</td>
+              <td class="actions">
+                <button (click)="open(user)" aria-label="Editar">✎</button
+                ><button (click)="remove(user)" aria-label="Eliminar">⌫</button>
+              </td>
+            </tr>
+            <tr *ngIf="!loading && !filtered.length">
+              <td colspan="4" class="empty">No hay usuarios que coincidan con la búsqueda.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="loading" *ngIf="loading">Cargando usuarios…</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" *ngIf="editing">
+  <section class="modal">
+    <button class="close" (click)="close()">×</button>
+    <p class="eyebrow">{{ selected ? 'Editar registro' : 'Nuevo registro' }}</p>
+    <h2>{{ selected ? 'Editar usuario' : 'Agregar usuario' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Nombre<input name="name" [(ngModel)]="form.name" required /></label
+      ><label>Apellidos<input name="lastname" [(ngModel)]="form.lastname" required /></label
+      ><label
+        >Correo electrónico<input
+          name="email"
+          type="email"
+          [(ngModel)]="form.email"
+          required /></label
+      ><label *ngIf="!selected"
+        >Contraseña<input
+          name="password"
+          type="password"
+          [(ngModel)]="form.password"
+          minlength="6"
+          required
+      /></label>
+      <div class="modal-actions">
+        <button type="button" class="outline-button" (click)="close()">Cancelar</button
+        ><button class="primary-button" [disabled]="saving">
+          {{ saving ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

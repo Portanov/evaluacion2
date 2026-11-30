@@ -1,0 +1,41 @@
+<main class="auth-shell">
+  <section class="auth-brand">
+    <div class="brand-mark">J</div>
+    <p class="eyebrow">Jest Admin</p>
+    <h1>Gestiona tus usuarios con claridad.</h1>
+    <p class="brand-copy">
+      Una consola sencilla para administrar el acceso y la información de tu plataforma.
+    </p>
+  </section>
+  <section class="auth-card">
+    <div class="card-heading">
+      <span class="eyebrow">Bienvenido de nuevo</span>
+      <h2>Iniciar sesión</h2>
+      <p>Ingresa tus credenciales para continuar.</p>
+    </div>
+    <form (ngSubmit)="submit()">
+      <label for="email">Correo electrónico</label
+      ><input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="tu@correo.com"
+        required
+      /><label for="password">Contraseña</label
+      ><input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        placeholder="••••••••"
+        required
+      />
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <button class="primary-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Ingresando…' : 'Ingresar' }} <span>→</span>
+      </button>
+    </form>
+    <p class="form-footer">¿No tienes una cuenta? <a routerLink="/register">Crear cuenta</a></p>
+  </section>
+</main>

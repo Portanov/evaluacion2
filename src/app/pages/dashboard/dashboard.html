@@ -1,0 +1,64 @@
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="logo"><span class="brand-mark small">J</span><span>Jest Admin</span></div>
+    <nav>
+      <a class="active" routerLink="/dashboard">⌂ <span>Resumen</span></a
+      ><a routerLink="/users">♙ <span>Usuarios</span></a>
+    </nav>
+    <button class="logout" (click)="logout()">↪ <span>Cerrar sesión</span></button>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Panel principal</p>
+        <h1>Resumen</h1>
+      </div>
+      <div class="profile">
+        <span class="avatar">{{ (currentUser?.name ?? 'A')[0] }}</span
+        ><span>{{ currentUser?.name ?? 'Administrador' }}</span>
+      </div>
+    </header>
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">Todo en un solo lugar</p>
+        <h2>Hola{{ currentUser?.name ? ', ' + currentUser.name : '' }} <span>✦</span></h2>
+        <p>Consulta y administra los recursos de tu plataforma.</p>
+      </div>
+      <button class="primary-button compact" (click)="goUsers()">
+        Administrar usuarios <span>→</span>
+      </button>
+    </section>
+    <section class="stats">
+      <article>
+        <span class="stat-icon blue">♙</span>
+        <div>
+          <p>Usuarios registrados</p>
+          <strong>{{ loading ? '—' : users.length }}</strong>
+        </div>
+      </article>
+      <article>
+        <span class="stat-icon green">✓</span>
+        <div>
+          <p>Estado de la API</p>
+          <strong class="status">Operativa</strong>
+        </div>
+      </article>
+      <article>
+        <span class="stat-icon orange">◷</span>
+        <div>
+          <p>Sesión</p>
+          <strong>Activa</strong>
+        </div>
+      </article>
+    </section>
+    <section class="quick-card">
+      <div>
+        <p class="eyebrow">Acciones rápidas</p>
+        <h3>Gestiona tu directorio</h3>
+        <p>Visualiza, edita o elimina usuarios registrados desde un solo lugar.</p>
+      </div>
+      <button class="outline-button" (click)="goUsers()">Ver usuarios <span>→</span></button>
+    </section>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </main>
+</div>
